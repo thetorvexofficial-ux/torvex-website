@@ -3,36 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#050810">
+    <meta name="theme-color" content="#07140f">
 
-    <title>TORVEX | Powering What's Next</title>
-    <meta name="description" content="TORVEX builds modern websites and digital solutions for growing businesses.">
+    <title>TORVEX | Merry Christmas Special</title>
+    <meta name="description" content="TORVEX builds modern websites and digital solutions for growing businesses. Christmas special offer live till 25 December.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <script>document.documentElement.classList.add("js");</script>
+
     <style>
         :root {
-            --bg: #050810;
-            --surface: rgba(13, 20, 35, 0.88);
-            --blue: #4388ff;
-            --blue-light: #83b5ff;
-            --text: #f5f7ff;
-            --muted: #a1acc1;
-            --border: rgba(130, 165, 220, 0.16);
+            --bg: #07140f;
+            --red: #e5384a;
+            --red-light: #ff6b73;
+            --green: #2fb36d;
+            --gold: #f6c85f;
+            --text: #f8fbf7;
+            --muted: #a9bdb2;
+            --border: rgba(190, 230, 205, 0.16);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 90px;
-        }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -42,18 +38,10 @@
             overflow-x: hidden;
         }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+        a { color: inherit; text-decoration: none; }
+        button, a { -webkit-tap-highlight-color: transparent; }
 
-        button,
-        a {
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        /* Animated background */
-
+        /* Snow background canvas */
         #c {
             position: fixed;
             inset: 0;
@@ -63,27 +51,56 @@
             pointer-events: none;
         }
 
-        nav,
-        main,
-        footer {
-            position: relative;
-            z-index: 1;
+        nav, main, footer { position: relative; z-index: 1; }
+
+        /* Christmas string lights */
+        .lights {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 26px;
+            z-index: 30;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 1%;
+            list-style: none;
+            pointer-events: none;
         }
+        .lights::before {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; top: 3px;
+            height: 2px;
+            background: #22352c;
+        }
+        .lights li {
+            position: relative;
+            top: 3px;
+            width: 9px;
+            height: 15px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            background: var(--c);
+            box-shadow: 0 0 12px 3px var(--c);
+            animation: twinkle 1.8s ease-in-out infinite alternate;
+        }
+        .lights li:nth-child(4n+1) { --c: #ff3b4a; }
+        .lights li:nth-child(4n+2) { --c: #ffd34d; }
+        .lights li:nth-child(4n+3) { --c: #3ddc84; }
+        .lights li:nth-child(4n)   { --c: #4da6ff; }
+        .lights li:nth-child(odd)  { animation-delay: .6s; }
+        .lights li:nth-child(3n)   { animation-delay: 1.1s; }
+        @keyframes twinkle { 0% { opacity: 1; } 100% { opacity: .3; } }
 
         /* Navigation */
-
         .site-nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             z-index: 20;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            padding: 20px 7%;
-            background: rgba(5, 8, 16, 0.78);
+            padding: 32px 7% 18px;
+            background: rgba(7, 20, 15, 0.8);
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(18px);
         }
@@ -94,29 +111,13 @@
             letter-spacing: 3px;
             white-space: nowrap;
         }
+        .logo span { color: var(--red-light); }
 
-        .logo span {
-            color: var(--blue);
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 26px;
-        }
-
-        .nav-links a {
-            font-size: 13px;
-            color: #bac4d7;
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: var(--blue-light);
-        }
+        .nav-links { display: flex; align-items: center; gap: 26px; }
+        .nav-links a { font-size: 13px; color: #c3d6cb; transition: color .2s; }
+        .nav-links a:hover { color: var(--gold); }
 
         /* Buttons */
-
         .button {
             display: inline-flex;
             justify-content: center;
@@ -128,88 +129,88 @@
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform .2s, box-shadow .2s;
         }
-
-        .button:hover {
-            transform: translateY(-2px);
-        }
+        .button:hover { transform: translateY(-2px); }
 
         .button-primary {
-            color: white;
-            background: linear-gradient(135deg, #3278f6, #5c9cff);
-            box-shadow: 0 8px 32px rgba(45, 115, 255, 0.22);
-            border: 1px solid rgba(140, 185, 255, 0.25);
+            color: #fff;
+            background: linear-gradient(135deg, #c91f33, #ff5a5f);
+            border: 1px solid rgba(255, 170, 170, .3);
+            box-shadow: 0 8px 30px rgba(229, 56, 74, .3);
+            animation: glow 2.6s ease-in-out infinite;
         }
-
-        .button-primary:hover {
-            box-shadow: 0 10px 36px rgba(45, 115, 255, 0.38);
+        .button-primary:hover { box-shadow: 0 10px 38px rgba(229, 56, 74, .55); }
+        @keyframes glow {
+            50% { box-shadow: 0 8px 40px rgba(229, 56, 74, .55); }
         }
 
         .button-secondary {
-            border: 1px solid var(--border);
-            background: rgba(255, 255, 255, 0.045);
-            color: white;
+            border: 1px solid rgba(246, 200, 95, .45);
+            background: rgba(246, 200, 95, .07);
+            color: var(--gold);
         }
 
         /* Hero */
-
         .hero {
             min-height: 100svh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 140px 24px 100px;
+            padding: 160px 24px 100px;
             position: relative;
             isolation: isolate;
+            overflow: hidden;
         }
-
         .hero::before {
             content: "";
             position: absolute;
             inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: radial-gradient(
-                ellipse 70% 55% at 50% 48%,
-                rgba(5, 8, 16, 0.35),
-                transparent 75%
-            );
+            background: radial-gradient(ellipse 70% 55% at 50% 48%, rgba(7, 20, 15, .35), transparent 75%);
         }
+        .hero-content { max-width: 850px; margin: 0 auto; }
 
-        .hero-content {
-            max-width: 850px;
-            margin: 0 auto;
+        .float {
+            position: absolute;
+            pointer-events: none;
+            font-size: 38px;
+            opacity: .85;
+            animation: floaty 6s ease-in-out infinite;
+        }
+        .f1 { left: 8%;  top: 24%; }
+        .f2 { right: 9%; top: 28%; animation-delay: 1.2s; font-size: 46px; }
+        .f3 { left: 14%; bottom: 20%; animation-delay: 2.4s; font-size: 32px; }
+        .f4 { right: 13%; bottom: 22%; animation-delay: 3.4s; }
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-18px) rotate(5deg); }
         }
 
         .eyebrow {
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            padding: 10px 15px;
+            padding: 10px 16px;
             margin-bottom: 30px;
-            border: 1px solid rgba(67, 136, 255, 0.28);
+            border: 1px solid rgba(246, 200, 95, .4);
             border-radius: 40px;
-            background: rgba(20, 57, 110, 0.28);
-            color: var(--blue-light);
+            background: rgba(229, 56, 74, .16);
+            color: var(--gold);
             font-size: 11px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
         }
-
         .eyebrow-dot {
-            width: 7px;
-            height: 7px;
-            background: #60a5ff;
+            width: 7px; height: 7px;
+            background: var(--red-light);
             border-radius: 50%;
-            box-shadow: 0 0 12px #4388ff;
+            box-shadow: 0 0 12px var(--red);
             animation: pulse 2s infinite;
         }
-
-        @keyframes pulse {
-            50% { opacity: 0.4; }
-        }
+        @keyframes pulse { 50% { opacity: .4; } }
 
         h1 {
             font-size: clamp(43px, 7vw, 82px);
@@ -218,18 +219,20 @@
             letter-spacing: -4px;
             margin-bottom: 27px;
         }
-
         h1 span {
             color: transparent;
-            background: linear-gradient(115deg, #4c91ff, #a5d2ff);
+            background: linear-gradient(115deg, #ff5a5f, #f6c85f 60%, #7ee2a8);
+            background-size: 200% auto;
             background-clip: text;
             -webkit-background-clip: text;
+            animation: shine 6s linear infinite;
         }
+        @keyframes shine { to { background-position: 200% center; } }
 
         .hero-description {
             max-width: 610px;
             margin: 0 auto;
-            color: #b1bdd1;
+            color: #bcd0c5;
             font-size: 16px;
             line-height: 1.9;
         }
@@ -242,75 +245,82 @@
             margin-top: 35px;
         }
 
+        /* Countdown */
+        .cd-wrap { margin-top: 38px; }
+        .cd-title {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .countdown { display: inline-flex; gap: 12px; }
+        .cd-box {
+            min-width: 70px;
+            padding: 12px 10px;
+            border: 1px solid rgba(246, 200, 95, .35);
+            border-radius: 12px;
+            background: rgba(10, 30, 22, .65);
+            text-align: center;
+        }
+        .cd-num {
+            display: block;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1.1;
+        }
+        .cd-lbl {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
         .scroll-indicator {
             position: absolute;
-            bottom: 30px;
-            left: 50%;
+            bottom: 30px; left: 50%;
             transform: translateX(-50%);
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 9px;
-            color: #a5b4cb;
+            color: #a9bdb2;
             font-size: 9px;
             letter-spacing: 2px;
             text-transform: uppercase;
         }
-
         .scroll-mouse {
-            height: 29px;
-            width: 19px;
-            border: 1px solid #7185a7;
+            height: 29px; width: 19px;
+            border: 1px solid #6f8b7c;
             border-radius: 12px;
             position: relative;
         }
-
         .scroll-mouse::after {
             content: "";
             position: absolute;
-            top: 5px;
-            left: 7px;
-            width: 3px;
-            height: 6px;
-            background: var(--blue-light);
+            top: 5px; left: 7px;
+            width: 3px; height: 6px;
+            background: var(--gold);
             border-radius: 3px;
             animation: scroll 1.4s infinite;
         }
+        @keyframes scroll { to { transform: translateY(8px); opacity: 0; } }
 
-        @keyframes scroll {
-            to {
-                transform: translateY(8px);
-                opacity: 0;
-            }
-        }
-
-        /* General sections */
-
+        /* Sections */
         .section {
             padding: 100px 7%;
-            background: linear-gradient(
-                180deg,
-                rgba(5, 8, 16, 0.35),
-                rgba(5, 8, 16, 0.94) 18%,
-                rgba(5, 8, 16, 0.97)
-            );
+            background: linear-gradient(180deg, rgba(5, 14, 12, .45), rgba(5, 14, 12, .8) 18%, rgba(5, 14, 12, .86));
         }
-
-        .section-heading {
-            text-align: center;
-            max-width: 650px;
-            margin: 0 auto 48px;
-        }
-
+        .section-heading { text-align: center; max-width: 650px; margin: 0 auto 48px; }
         .section-label {
-            color: var(--blue-light);
+            color: var(--gold);
             font-size: 11px;
             font-weight: 600;
             letter-spacing: 2px;
             text-transform: uppercase;
             margin-bottom: 18px;
         }
-
         h2 {
             font-size: clamp(30px, 4vw, 46px);
             font-weight: 400;
@@ -318,17 +328,20 @@
             line-height: 1.2;
             margin-bottom: 17px;
         }
+        .section-heading p { color: var(--muted); line-height: 1.8; font-size: 14px; }
 
-        .section-heading p {
-            color: var(--muted);
-            line-height: 1.8;
-            font-size: 14px;
+        /* Scroll reveal animation */
+        .js .reveal { opacity: 0; }
+        .js .reveal.in {
+            opacity: 1;
+            animation: rise .8s ease var(--d, 0s) backwards;
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(28px); }
         }
 
-        /* Services and portfolio grids */
-
-        .service-grid,
-        .work-grid {
+        /* Grids & cards */
+        .service-grid, .work-grid {
             width: 100%;
             max-width: 1120px;
             margin: 0 auto;
@@ -338,56 +351,37 @@
             align-items: stretch;
         }
 
-        .service-card,
-        .work-card,
-        .demo-work-card {
+        .service-card, .work-card, .demo-work-card {
             min-width: 0;
             border: 1px solid var(--border);
             border-radius: 16px;
-            background: rgba(11, 17, 30, 0.88);
+            background: rgba(10, 28, 21, .88);
             backdrop-filter: blur(10px);
-            transition: transform 0.25s, border-color 0.25s;
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+        .service-card:hover, .work-card:hover, .demo-work-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(246, 200, 95, .6);
+            box-shadow: 0 14px 40px rgba(229, 56, 74, .15);
         }
 
-        .service-card:hover,
-        .work-card:hover,
-        .demo-work-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(67, 136, 255, 0.55);
-        }
-
-        /* Services */
-
-        .service-card {
-            padding: 30px;
-        }
-
+        .service-card { padding: 30px; }
         .service-icon {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 47px;
-            height: 47px;
+            width: 47px; height: 47px;
             border-radius: 12px;
             margin-bottom: 25px;
-            background: rgba(54, 119, 231, 0.14);
-            border: 1px solid rgba(67, 136, 255, 0.24);
-            color: var(--blue-light);
+            background: rgba(229, 56, 74, .14);
+            border: 1px solid rgba(255, 107, 115, .3);
+            color: var(--red-light);
             font-size: 22px;
         }
 
-        h3 {
-            font-size: 17px;
-            font-weight: 500;
-            margin-bottom: 13px;
-        }
+        h3 { font-size: 17px; font-weight: 500; margin-bottom: 13px; }
 
-        .service-card p,
-        .work-card p {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.9;
-        }
+        .service-card p, .work-card p { color: var(--muted); font-size: 13px; line-height: 1.9; }
 
         .coming-soon {
             display: inline-block;
@@ -395,69 +389,35 @@
             font-size: 10px;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: var(--blue-light);
+            color: var(--gold);
             border: 1px solid var(--border);
             border-radius: 20px;
             padding: 6px 10px;
         }
 
-        /* Original portfolio cards */
-
-        .work-card {
-            padding: 0;
-            overflow: hidden;
-        }
-
+        .work-card { padding: 0; overflow: hidden; }
         .work-preview {
             min-height: 190px;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 25px;
-            background:
-                radial-gradient(
-                    ellipse at 50% 30%,
-                    rgba(57, 122, 239, 0.25),
-                    transparent 70%
-                ),
-                #0c1322;
+            background: radial-gradient(ellipse at 50% 30%, rgba(229, 56, 74, .22), transparent 70%), #0b1f18;
             border-bottom: 1px solid var(--border);
             text-align: center;
         }
-
         .preview-label {
             font-size: 10px;
-            color: var(--blue-light);
+            color: var(--gold);
             letter-spacing: 2px;
             margin-bottom: 10px;
             text-transform: uppercase;
         }
+        .preview-title { font-size: clamp(19px, 2vw, 25px); font-weight: 600; letter-spacing: -1px; }
+        .work-info { padding: 24px; }
+        .work-info small { display: inline-block; margin-top: 15px; color: #8fa89a; font-size: 11px; }
 
-        .preview-title {
-            font-size: clamp(19px, 2vw, 25px);
-            font-weight: 600;
-            letter-spacing: -1px;
-        }
-
-        .work-info {
-            padding: 24px;
-        }
-
-        .work-info small {
-            display: inline-block;
-            margin-top: 15px;
-            color: #8da0bd;
-            font-size: 11px;
-        }
-
-        /* Clickable demo cards */
-
-        .demo-work-card {
-            display: block;
-            padding: 0;
-            overflow: hidden;
-        }
-
+        .demo-work-card { display: block; padding: 0; overflow: hidden; }
         .demo-work-image {
             min-height: 210px;
             position: relative;
@@ -468,39 +428,18 @@
             text-align: center;
             border-bottom: 1px solid var(--border);
         }
-
         .demo-work-image > span {
             position: absolute;
-            top: 16px;
-            left: 16px;
+            top: 16px; left: 16px;
             font-size: 10px;
             letter-spacing: 2px;
         }
+        .demo-work-icon { font-size: 76px; font-weight: 800; transition: transform .35s; }
+        .demo-work-card:hover .demo-work-icon { transform: scale(1.12) rotate(-5deg); }
 
-        .demo-work-icon {
-            font-size: 76px;
-            font-weight: 800;
-            transition: transform 0.35s;
-        }
-
-        .demo-work-card:hover .demo-work-icon {
-            transform: scale(1.12) rotate(-5deg);
-        }
-
-        .doctor-image {
-            background: radial-gradient(circle at center, #b9e7ed, #e9f8fa 70%);
-            color: #176b7a;
-        }
-
-        .gym-image {
-            background: radial-gradient(circle at center, #632024, #171010 75%);
-            color: #ff4149;
-        }
-
-        .watch-image {
-            background: radial-gradient(circle at center, #514027, #15130f 75%);
-            color: #d9b775;
-        }
+        .doctor-image { background: radial-gradient(circle at center, #b9e7ed, #e9f8fa 70%); color: #176b7a; }
+        .gym-image    { background: radial-gradient(circle at center, #632024, #171010 75%); color: #ff4149; }
+        .watch-image  { background: radial-gradient(circle at center, #514027, #15130f 75%); color: #d9b775; }
 
         .demo-work-info {
             display: flex;
@@ -509,26 +448,120 @@
             gap: 12px;
             padding: 22px;
         }
+        .demo-work-info h3 { font-size: 16px; margin-bottom: 7px; }
+        .demo-work-info p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+        .demo-work-arrow { flex-shrink: 0; font-size: 24px; color: var(--gold); }
 
-        .demo-work-info h3 {
-            font-size: 16px;
-            margin-bottom: 7px;
+        /* Pricing */
+        .offer-banner {
+            display: inline-block;
+            margin: 0 auto 28px;
+            padding: 12px 24px;
+            border-radius: 40px;
+            background: rgba(229, 56, 74, .14);
+            border: 1px solid rgba(255, 107, 115, .55);
+            color: #ff9ea4;
+            font-size: .95rem;
+            font-weight: 600;
+            animation: bannerpulse 2.4s ease-in-out infinite;
         }
-
-        .demo-work-info p {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.7;
+        @keyframes bannerpulse {
+            50% { box-shadow: 0 0 26px rgba(229, 56, 74, .4); }
         }
+        #pricing .cd-wrap { margin: 0 0 48px; }
 
-        .demo-work-arrow {
-            flex-shrink: 0;
-            font-size: 24px;
-            color: #7aaaff;
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            align-items: stretch;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .price-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 360px;
+            background: rgba(10, 28, 21, .85);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .price-card:hover { transform: translateY(-8px); box-shadow: 0 16px 44px rgba(0, 0, 0, .4); }
+        .price-card.featured {
+            background: rgba(12, 34, 25, .96);
+            border: 2px solid var(--red-light);
+            box-shadow: 0 0 34px rgba(229, 56, 74, .3);
+        }
+        .price-tag {
+            position: absolute;
+            top: -15px; left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #c91f33, #ff5a5f);
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: .8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .price-card h3 { font-size: 1.5rem; color: #fff; margin-top: 0; margin-bottom: 13px; }
+        .price-card.featured h3 { margin-top: 10px; }
+        .price-desc { color: #a9bdb2; font-size: .9rem; margin-bottom: 20px; }
+        .xmas-badge {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #d62839, #ff5a5f, #d62839);
+            background-size: 200% auto;
+            color: #fff;
+            font-size: .75rem;
+            font-weight: 700;
+            animation: shine 3s linear infinite;
+        }
+        .price-row { margin-bottom: 25px; }
+        .price-old { text-decoration: line-through; color: #6f8a7b; font-size: 1.1rem; margin-right: 8px; }
+        .price-new { font-size: 2.5rem; font-weight: 700; color: #fff; }
+        .price-card.featured .price-new { color: var(--gold); }
+        .price-unit { color: #6f8a7b; font-size: .85rem; }
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px;
+            color: #d0e0d6;
+            font-size: .95rem;
+            line-height: 2;
+        }
+        .price-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 12px 0;
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .2);
+            transition: transform .2s, background .2s;
+        }
+        .price-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, .15); }
+        .price-card.featured .price-btn {
+            background: linear-gradient(135deg, #c91f33, #ff5a5f);
+            border: none;
+            box-shadow: 0 4px 18px rgba(229, 56, 74, .45);
         }
 
         /* About */
-
         .about-wrap {
             max-width: 900px;
             margin: auto;
@@ -536,19 +569,11 @@
             padding: 50px 25px;
             border: 1px solid var(--border);
             border-radius: 20px;
-            background: rgba(10, 17, 30, 0.82);
+            background: rgba(10, 28, 21, .82);
         }
-
-        .about-wrap p {
-            max-width: 650px;
-            margin: 0 auto;
-            color: var(--muted);
-            line-height: 1.9;
-            font-size: 14px;
-        }
+        .about-wrap p { max-width: 650px; margin: 0 auto; color: var(--muted); line-height: 1.9; font-size: 14px; }
 
         /* Process */
-
         .process-grid {
             max-width: 1000px;
             margin: 0 auto;
@@ -556,38 +581,27 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 18px;
         }
-
         .process-step {
             padding: 23px;
-            border-top: 1px solid rgba(67, 136, 255, 0.45);
-            background: rgba(12, 18, 31, 0.75);
+            border-top: 2px solid rgba(47, 179, 109, .6);
+            background: rgba(10, 28, 21, .78);
+            transition: transform .25s, border-color .25s;
         }
-
-        .step-number {
-            color: var(--blue-light);
-            font-size: 12px;
-            margin-bottom: 20px;
-        }
-
-        .process-step p {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.8;
-        }
+        .process-step:hover { transform: translateY(-5px); border-color: var(--gold); }
+        .step-number { color: var(--gold); font-size: 12px; margin-bottom: 20px; }
+        .process-step p { color: var(--muted); font-size: 12px; line-height: 1.8; }
 
         /* Reviews */
-
         .reviews-card {
             max-width: 600px;
             margin: 0 auto;
             padding: 35px 25px;
             text-align: center;
-            background: rgba(11, 17, 30, 0.88);
+            background: rgba(10, 28, 21, .88);
             border: 1px solid var(--border);
             border-radius: 16px;
             backdrop-filter: blur(10px);
         }
-
         .reviews-rating {
             display: flex;
             justify-content: center;
@@ -595,275 +609,112 @@
             gap: 24px;
             margin: 12px 0 20px;
         }
-
-        .reviews-number {
-            color: var(--text);
-            font-size: 56px;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .reviews-number span {
-            color: var(--muted);
-            font-size: 17px;
-            font-weight: 400;
-        }
-
-        .reviews-info {
-            text-align: left;
-        }
-
-        .reviews-stars {
-            color: #ffc857;
-            font-size: 24px;
-            letter-spacing: 3px;
-        }
-
-        .reviews-info p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 5px;
-        }
-
-        .reviews-disclaimer {
-            color: var(--muted);
-            font-size: 11px;
-            line-height: 1.8;
-        }
+        .reviews-number { color: var(--text); font-size: 56px; font-weight: 700; line-height: 1; }
+        .reviews-number span { color: var(--muted); font-size: 17px; font-weight: 400; }
+        .reviews-info { text-align: left; }
+        .reviews-stars { color: #ffc857; font-size: 24px; letter-spacing: 3px; }
+        .reviews-info p { color: var(--muted); font-size: 13px; margin-top: 5px; }
+        .reviews-disclaimer { color: var(--muted); font-size: 11px; line-height: 1.8; }
 
         /* Contact form */
-
         .contact-wrap {
             max-width: 720px;
             margin: auto;
             padding: 35px;
             border: 1px solid var(--border);
             border-radius: 18px;
-            background: rgba(10, 17, 30, 0.92);
+            background: rgba(9, 25, 19, .92);
         }
-
         .contact-form {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
         }
-
-        .field {
-            display: flex;
-            flex-direction: column;
-            gap: 9px;
-            min-width: 0;
-        }
-
-        .field.full {
-            grid-column: 1 / -1;
-        }
-
-        .field label {
-            font-size: 12px;
-            color: #c7d2e5;
-        }
-
-        .field input,
-        .field select,
-        .field textarea {
+        .field { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { font-size: 12px; color: #cfe0d5; }
+        .field input, .field select, .field textarea {
             width: 100%;
             min-width: 0;
             padding: 13px 14px;
-            background: #080e1b;
-            border: 1px solid #253148;
+            background: #07140f;
+            border: 1px solid #25402f;
             border-radius: 8px;
             color: white;
             font: inherit;
             font-size: 13px;
         }
-
-        .field input:focus,
-        .field select:focus,
-        .field textarea:focus {
-            outline: 2px solid rgba(67, 136, 255, 0.35);
-            border-color: var(--blue);
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: 2px solid rgba(246, 200, 95, .35);
+            border-color: var(--gold);
         }
-
-        .field textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        .field select option {
-            background: #080e1b;
-        }
-
-        .form-note {
-            color: #8998b0;
-            font-size: 11px;
-            line-height: 1.7;
-            margin-top: 15px;
-        }
+        .field textarea { resize: vertical; min-height: 120px; }
+        .field select option { background: #07140f; }
+        .form-note { color: #8aa396; font-size: 11px; line-height: 1.7; margin-top: 15px; }
 
         /* Footer */
-
         .footer {
             text-align: center;
             padding: 35px 20px;
             border-top: 1px solid var(--border);
-            background: rgba(4, 7, 13, 0.96);
+            background: rgba(4, 12, 9, .96);
         }
-
-        .footer .logo {
-            margin-bottom: 12px;
-        }
-
-        .footer p {
-            color: #8793a8;
-            font-size: 12px;
-            line-height: 1.9;
-        }
-
-        .footer-note {
-            margin-top: 14px;
-            font-size: 10px !important;
-        }
+        .footer .logo { margin-bottom: 12px; }
+        .footer p { color: #8aa396; font-size: 12px; line-height: 1.9; }
+        .footer-wish { color: var(--gold) !important; font-size: 14px !important; margin-bottom: 4px; }
+        .footer-note { margin-top: 14px; font-size: 10px !important; }
 
         /* Entrance animation */
-
-        .fade-in {
-            animation: enter 1s ease both;
-        }
-
+        .fade-in { animation: enter 1s ease both; }
         @keyframes enter {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
         /* Tablet */
-
         @media (max-width: 800px) {
-            .site-nav {
-                padding: 17px 5%;
-                gap: 12px;
-            }
-
-            .nav-links {
-                gap: 14px;
-            }
-
-            .nav-links a {
-                font-size: 11px;
-            }
-
-            .nav-cta {
-                display: none;
-            }
-
-            .service-grid,
-            .work-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .process-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-
-            .section {
-                padding: 75px 5%;
-            }
+            .site-nav { padding: 30px 5% 16px; gap: 12px; }
+            .nav-links { gap: 14px; }
+            .nav-links a { font-size: 11px; }
+            .nav-cta { display: none; }
+            .service-grid, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .section { padding: 75px 5%; }
         }
 
         /* Mobile */
-
         @media (max-width: 540px) {
-            .site-nav {
-                padding: 16px 5%;
-            }
-
-            .logo {
-                font-size: 19px;
-                letter-spacing: 2px;
-            }
-
-            .nav-links {
-                gap: 12px;
-            }
-
-            .nav-links a {
-                font-size: 10px;
-            }
-
-            /* Hide Services (2nd) and About (5th) on mobile to save space */
+            .site-nav { padding: 30px 5% 14px; }
+            .logo { font-size: 19px; letter-spacing: 2px; }
+            .nav-links { gap: 12px; }
+            .nav-links a { font-size: 10px; }
             .nav-links a:nth-child(2),
-            .nav-links a:nth-child(5) {
-                display: none;
-            }
-
-            h1 {
-                letter-spacing: -2px;
-            }
-
-            .hero {
-                padding-left: 20px;
-                padding-right: 20px;
-            }
-
-            .hero-description {
-                font-size: 14px;
-            }
-
-            .eyebrow {
-                font-size: 9px;
-                letter-spacing: 1px;
-            }
-
-            .button {
-                padding: 13px 16px;
-                font-size: 12px;
-            }
-
-            .service-grid,
-            .work-grid,
-            .process-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .section {
-                padding: 65px 20px;
-            }
-
-            .contact-wrap {
-                padding: 22px;
-            }
-
-            .contact-form {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .field.full {
-                grid-column: auto;
-            }
-
-            .scroll-indicator {
-                bottom: 18px;
-            }
-
-            .demo-work-image {
-                min-height: 190px;
-            }
+            .nav-links a:nth-child(5) { display: none; }
+            h1 { letter-spacing: -2px; }
+            .hero { padding-left: 20px; padding-right: 20px; }
+            .hero-description { font-size: 14px; }
+            .eyebrow { font-size: 9px; letter-spacing: 1px; }
+            .button { padding: 13px 16px; font-size: 12px; }
+            .service-grid, .work-grid, .process-grid { grid-template-columns: minmax(0, 1fr); }
+            .section { padding: 65px 20px; }
+            .contact-wrap { padding: 22px; }
+            .contact-form { grid-template-columns: minmax(0, 1fr); }
+            .field.full { grid-column: auto; }
+            .scroll-indicator { bottom: 18px; }
+            .demo-work-image { min-height: 190px; }
+            .float { font-size: 26px; }
+            .f3, .f4 { display: none; }
+            .countdown { gap: 8px; }
+            .cd-box { min-width: 58px; padding: 10px 6px; }
+            .cd-num { font-size: 21px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
                 animation-iteration-count: 1 !important;
                 scroll-behavior: auto !important;
-                transition-duration: 0.01ms !important;
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -871,6 +722,13 @@
 
 <body>
     <canvas id="c" aria-hidden="true"></canvas>
+
+    <!-- CHRISTMAS LIGHTS -->
+    <ul class="lights" aria-hidden="true">
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+    </ul>
 
     <!-- NAVIGATION -->
     <nav class="site-nav">
@@ -887,18 +745,23 @@
             <a href="#contact">Contact</a>
         </div>
 
-        <a class="button button-primary nav-cta" href="#contact">
-            Get Started ↗
+        <a class="button button-primary nav-cta" href="#pricing">
+            🎁 Xmas Offer ↗
         </a>
     </nav>
 
     <main>
         <!-- HERO -->
         <section class="hero" id="home">
+            <span class="float f1" aria-hidden="true">🎄</span>
+            <span class="float f2" aria-hidden="true">🎅</span>
+            <span class="float f3" aria-hidden="true">🎁</span>
+            <span class="float f4" aria-hidden="true">⭐</span>
+
             <div class="hero-content fade-in">
                 <div class="eyebrow">
                     <span class="eyebrow-dot"></span>
-                    Digital experiences for growing businesses
+                    🎄 Merry Christmas · Special offer is live
                 </div>
 
                 <h1>
@@ -912,12 +775,22 @@
                 </p>
 
                 <div class="hero-actions">
-                    <a class="button button-primary" href="#work">
-                        Explore Our Work ↗
+                    <a class="button button-primary" href="#pricing">
+                        🎁 See Christmas Offer ↗
                     </a>
-                    <a class="button button-secondary" href="#contact">
-                        Let's Talk
+                    <a class="button button-secondary" href="#work">
+                        Explore Our Work
                     </a>
+                </div>
+
+                <div class="cd-wrap">
+                    <div class="cd-title">Christmas offer ends in</div>
+                    <div class="countdown">
+                        <div class="cd-box"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Days</span></div>
+                        <div class="cd-box"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Hours</span></div>
+                        <div class="cd-box"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Mins</span></div>
+                        <div class="cd-box"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Secs</span></div>
+                    </div>
                 </div>
             </div>
 
@@ -929,7 +802,7 @@
 
         <!-- SERVICES -->
         <section class="section" id="services">
-            <div class="section-heading">
+            <div class="section-heading reveal">
                 <div class="section-label">What We Do</div>
                 <h2>Digital solutions.<br>Built with purpose.</h2>
                 <p>
@@ -939,7 +812,7 @@
             </div>
 
             <div class="service-grid">
-                <article class="service-card">
+                <article class="service-card reveal">
                     <div class="service-icon">↗</div>
                     <h3>Website Development</h3>
                     <p>
@@ -949,7 +822,7 @@
                     </p>
                 </article>
 
-                <article class="service-card">
+                <article class="service-card reveal" style="--d: .12s">
                     <div class="service-icon">✳</div>
                     <h3>AI Automation</h3>
                     <p>
@@ -959,7 +832,7 @@
                     <span class="coming-soon">In development</span>
                 </article>
 
-                <article class="service-card">
+                <article class="service-card reveal" style="--d: .24s">
                     <div class="service-icon">◇</div>
                     <h3>Digital Business Solutions</h3>
                     <p>
@@ -970,9 +843,9 @@
             </div>
         </section>
 
-        <!-- PORTFOLIO: ALL SIX CARDS IN ONE GRID -->
+        <!-- PORTFOLIO -->
         <section class="section" id="work">
-            <div class="section-heading">
+            <div class="section-heading reveal">
                 <div class="section-label">Selected Concepts</div>
                 <h2>Ideas brought to life.</h2>
                 <p>
@@ -983,15 +856,13 @@
 
             <div class="work-grid">
 
-                <!-- CONCEPT 1 -->
-                <article class="work-card">
+                <article class="work-card reveal">
                     <div class="work-preview">
                         <div>
                             <div class="preview-label">Fitness / Wellness</div>
                             <div class="preview-title">PULSE STUDIO</div>
                         </div>
                     </div>
-
                     <div class="work-info">
                         <h3>Fitness Studio</h3>
                         <p>
@@ -1002,15 +873,13 @@
                     </div>
                 </article>
 
-                <!-- CONCEPT 2 -->
-                <article class="work-card">
+                <article class="work-card reveal" style="--d: .12s">
                     <div class="work-preview">
                         <div>
                             <div class="preview-label">Education</div>
                             <div class="preview-title">NEXUS ACADEMY</div>
                         </div>
                     </div>
-
                     <div class="work-info">
                         <h3>Coaching Institute</h3>
                         <p>
@@ -1021,15 +890,13 @@
                     </div>
                 </article>
 
-                <!-- CONCEPT 3 -->
-                <article class="work-card">
+                <article class="work-card reveal" style="--d: .24s">
                     <div class="work-preview">
                         <div>
                             <div class="preview-label">Property / Real Estate</div>
                             <div class="preview-title">HORIZON LIVING</div>
                         </div>
                     </div>
-
                     <div class="work-info">
                         <h3>Real Estate</h3>
                         <p>
@@ -1041,17 +908,15 @@
                 </article>
 
                 <!-- DEMO 1: HEALTHCARE -->
-                <a class="demo-work-card"
+                <a class="demo-work-card reveal"
                    href="doctor-demo.html"
                    target="_blank"
                    rel="noopener noreferrer"
                    aria-label="Open CarePoint Clinic demo website">
-
                     <div class="demo-work-image doctor-image">
                         <span>01 / HEALTHCARE</span>
                         <div class="demo-work-icon">✚</div>
                     </div>
-
                     <div class="demo-work-info">
                         <div>
                             <h3>CarePoint Clinic</h3>
@@ -1062,17 +927,15 @@
                 </a>
 
                 <!-- DEMO 2: GYM -->
-                <a class="demo-work-card"
+                <a class="demo-work-card reveal" style="--d: .12s"
                    href="gym-demo.html"
                    target="_blank"
                    rel="noopener noreferrer"
                    aria-label="Open IRONFORGE gym demo website">
-
                     <div class="demo-work-image gym-image">
                         <span>02 / FITNESS</span>
                         <div class="demo-work-icon">↗</div>
                     </div>
-
                     <div class="demo-work-info">
                         <div>
                             <h3>IRONFORGE</h3>
@@ -1083,17 +946,15 @@
                 </a>
 
                 <!-- DEMO 3: LUXURY WATCH -->
-                <a class="demo-work-card"
+                <a class="demo-work-card reveal" style="--d: .24s"
                    href="watch-demo.html"
                    target="_blank"
                    rel="noopener noreferrer"
                    aria-label="Open AURELUX watch demo website">
-
                     <div class="demo-work-image watch-image">
                         <span>03 / LUXURY</span>
                         <div class="demo-work-icon">◷</div>
                     </div>
-
                     <div class="demo-work-info">
                         <div>
                             <h3>AURELUX</h3>
@@ -1106,95 +967,109 @@
             </div>
         </section>
 
-        <!-- ================= TORVEX PRICING SECTION START ================= -->
-        <section id="pricing" class="section" style="color: #ffffff; font-family: 'Inter', sans-serif;">
-          <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
-
-            <h2 style="font-size: 2.5rem; margin-bottom: 10px; color: #ffffff;">Transparent Pricing Plans</h2>
-            <p style="color: #94a3b8; font-size: 1.1rem; margin-bottom: 30px;">Choose the perfect plan for your business growth. High-speed, high-converting websites made for results.</p>
-
-            <!-- 12.12 SALE BANNER (remove this block after 12 December) -->
-            <div style="display: inline-block; margin: 0 auto 45px; padding: 12px 24px; border-radius: 40px; background: rgba(255, 77, 79, 0.12); border: 1px solid rgba(255, 77, 79, 0.55); color: #ff8a8c; font-size: 0.95rem; font-weight: 600;">
-              🔥 12.12 SALE: Special prices valid till 12 December 2026!
+        <!-- ================= PRICING SECTION START ================= -->
+        <section class="section" id="pricing">
+            <div class="section-heading reveal">
+                <div class="section-label">🎁 Christmas Special</div>
+                <h2>Transparent Pricing Plans</h2>
+                <p>
+                    Choose the perfect plan for your business growth.
+                    High-speed, high-converting websites made for results.
+                </p>
             </div>
 
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; align-items: stretch;">
-
-              <!-- STARTER PLAN -->
-              <div style="flex: 1; min-width: 280px; max-width: 360px; background: rgba(13, 20, 35, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 35px 25px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <h3 style="font-size: 1.5rem; color: #ffffff; margin-top: 0;">STARTER</h3>
-                  <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">Perfect for Single-Page Business &amp; Local Shops</p>
-                  <div style="display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 20px; background: #ff4d4f; color: #fff; font-size: 0.75rem; font-weight: 700;">12.12 SALE · 67% OFF</div>
-                  <div style="margin-bottom: 25px;">
-                    <span style="text-decoration: line-through; color: #64748b; font-size: 1.1rem; margin-right: 8px;">₹5,999</span>
-                    <span style="font-size: 2.5rem; font-weight: 700; color: #ffffff;">₹1,999</span>
-                    <span style="color: #64748b; font-size: 0.85rem;"> / one-time</span>
-                  </div>
-                  <ul style="list-style: none; padding: 0; margin: 0 0 30px 0; color: #cbd5e1; font-size: 0.95rem; line-height: 2;">
-                    <li>✓ Modern 1-Page Responsive Website</li>
-                    <li>✓ Google Maps Location Integration</li>
-                    <li>✓ Direct WhatsApp &amp; Call Booking Buttons</li>
-                    <li>✓ Fast Cloud Hosting Setup</li>
-                    <li>✓ Mobile &amp; Speed Optimized</li>
-                  </ul>
+            <div style="text-align: center;" class="reveal">
+                <!-- CHRISTMAS OFFER BANNER (remove after 25 December) -->
+                <div class="offer-banner" id="offer-text">
+                    🎄 Christmas Special Offer: special prices valid till 25 December 2026!
                 </div>
-                <a href="#contact" style="display: block; width: 100%; text-align: center; padding: 12px 0; background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; border: 1px solid rgba(255,255,255,0.2);">Get Started</a>
-              </div>
 
-              <!-- PROFESSIONAL PLAN (HIGHLIGHTED) -->
-              <div style="flex: 1; min-width: 280px; max-width: 360px; background: rgba(13, 20, 35, 0.95); border: 2px solid #4388ff; border-radius: 16px; padding: 35px 25px; text-align: left; position: relative; box-shadow: 0 0 30px rgba(67, 136, 255, 0.25); display: flex; flex-direction: column; justify-content: space-between;">
-                <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #4388ff; color: #fff; padding: 4px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">MOST POPULAR</div>
-                <div>
-                  <h3 style="font-size: 1.5rem; color: #ffffff; margin-top: 10px;">PROFESSIONAL</h3>
-                  <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">Ideal for Growing Businesses &amp; Clinics</p>
-                  <div style="display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 20px; background: #ff4d4f; color: #fff; font-size: 0.75rem; font-weight: 700;">12.12 SALE · 50% OFF</div>
-                  <div style="margin-bottom: 25px;">
-                    <span style="text-decoration: line-through; color: #64748b; font-size: 1.1rem; margin-right: 8px;">₹9,999</span>
-                    <span style="font-size: 2.5rem; font-weight: 700; color: #4388ff;">₹4,999</span>
-                    <span style="color: #64748b; font-size: 0.85rem;"> / total</span>
-                  </div>
-                  <ul style="list-style: none; padding: 0; margin: 0 0 30px 0; color: #cbd5e1; font-size: 0.95rem; line-height: 2;">
-                    <li>✓ 3-5 Custom Interactive Pages</li>
-                    <li>✓ Online Lead Capture &amp; Appointment Form</li>
-                    <li>✓ <strong>6 Months FREE Custom Domain (.in / .com)</strong></li>
-                    <li>✓ Google Search Console &amp; Meta Tag SEO</li>
-                    <li>✓ Free SSL Security Certificate</li>
-                  </ul>
+                <div class="cd-wrap">
+                    <div class="countdown">
+                        <div class="cd-box"><span class="cd-num" data-cd="d">00</span><span class="cd-lbl">Days</span></div>
+                        <div class="cd-box"><span class="cd-num" data-cd="h">00</span><span class="cd-lbl">Hours</span></div>
+                        <div class="cd-box"><span class="cd-num" data-cd="m">00</span><span class="cd-lbl">Mins</span></div>
+                        <div class="cd-box"><span class="cd-num" data-cd="s">00</span><span class="cd-lbl">Secs</span></div>
+                    </div>
                 </div>
-                <a href="#contact" style="display: block; width: 100%; text-align: center; padding: 12px 0; background: #4388ff; color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(67, 136, 255, 0.4);">Choose Professional</a>
-              </div>
+            </div>
 
-              <!-- GROWTH PLAN -->
-              <div style="flex: 1; min-width: 280px; max-width: 360px; background: rgba(13, 20, 35, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 35px 25px; text-align: left; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <h3 style="font-size: 1.5rem; color: #ffffff; margin-top: 0;">GROWTH</h3>
-                  <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 20px;">For Large Establishments &amp; Multi-Specialties</p>
-                  <div style="display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 20px; background: #ff4d4f; color: #fff; font-size: 0.75rem; font-weight: 700;">12.12 SALE · 33% OFF</div>
-                  <div style="margin-bottom: 25px;">
-                    <span style="text-decoration: line-through; color: #64748b; font-size: 1.1rem; margin-right: 8px;">₹14,999</span>
-                    <span style="font-size: 2.5rem; font-weight: 700; color: #ffffff;">₹9,999</span>
-                    <span style="color: #64748b; font-size: 0.85rem;"> / total</span>
-                  </div>
-                  <ul style="list-style: none; padding: 0; margin: 0 0 30px 0; color: #cbd5e1; font-size: 0.95rem; line-height: 2;">
-                    <li>✓ Full Custom Website (Up to 10 Pages)</li>
-                    <li>✓ Advanced Booking / Multi-Service System</li>
-                    <li>✓ Full Local SEO &amp; Google Business Profile Setup</li>
-                    <li>✓ Monthly Performance Reports</li>
-                    <li>✓ Dedicated Maintenance &amp; Support</li>
-                  </ul>
+            <div class="pricing-grid">
+
+                <!-- STARTER -->
+                <div class="price-card reveal">
+                    <div>
+                        <h3>STARTER</h3>
+                        <p class="price-desc">Perfect for Single-Page Business &amp; Local Shops</p>
+                        <div class="xmas-badge">🎄 XMAS SALE · 50% OFF</div>
+                        <div class="price-row">
+                            <span class="price-old">₹5,999</span>
+                            <span class="price-new">₹2,999</span>
+                            <span class="price-unit"> / one-time</span>
+                        </div>
+                        <ul class="features">
+                            <li>✓ Modern 1-Page Responsive Website</li>
+                            <li>✓ Google Maps Location Integration</li>
+                            <li>✓ Direct WhatsApp &amp; Call Booking Buttons</li>
+                            <li>✓ Fast Cloud Hosting Setup</li>
+                            <li>✓ Mobile &amp; Speed Optimized</li>
+                        </ul>
+                    </div>
+                    <a class="price-btn" href="#contact">Get Started</a>
                 </div>
-                <a href="#contact" style="display: block; width: 100%; text-align: center; padding: 12px 0; background: rgba(255,255,255,0.08); color: #fff; text-decoration: none; border-radius: 8px; font-weight: 600; border: 1px solid rgba(255,255,255,0.2);">Choose Growth</a>
-              </div>
+
+                <!-- PROFESSIONAL -->
+                <div class="price-card featured reveal" style="--d: .12s">
+                    <div class="price-tag">MOST POPULAR</div>
+                    <div>
+                        <h3>PROFESSIONAL</h3>
+                        <p class="price-desc">Ideal for Growing Businesses &amp; Clinics</p>
+                        <div class="xmas-badge">🎄 XMAS SALE · 40% OFF</div>
+                        <div class="price-row">
+                            <span class="price-old">₹9,999</span>
+                            <span class="price-new">₹5,999</span>
+                            <span class="price-unit"> / total</span>
+                        </div>
+                        <ul class="features">
+                            <li>✓ 3-5 Custom Interactive Pages</li>
+                            <li>✓ Online Lead Capture &amp; Appointment Form</li>
+                            <li>✓ <strong>6 Months FREE Custom Domain (.in / .com)</strong></li>
+                            <li>✓ Google Search Console &amp; Meta Tag SEO</li>
+                            <li>✓ Free SSL Security Certificate</li>
+                        </ul>
+                    </div>
+                    <a class="price-btn" href="#contact">Choose Professional</a>
+                </div>
+
+                <!-- GROWTH -->
+                <div class="price-card reveal" style="--d: .24s">
+                    <div>
+                        <h3>GROWTH</h3>
+                        <p class="price-desc">For Large Establishments &amp; Multi-Specialties</p>
+                        <div class="xmas-badge">🎄 XMAS SALE · 13% OFF</div>
+                        <div class="price-row">
+                            <span class="price-old">₹14,999</span>
+                            <span class="price-new">₹12,999</span>
+                            <span class="price-unit"> / total</span>
+                        </div>
+                        <ul class="features">
+                            <li>✓ Full Custom Website (Up to 10 Pages)</li>
+                            <li>✓ Advanced Booking / Multi-Service System</li>
+                            <li>✓ Full Local SEO &amp; Google Business Profile Setup</li>
+                            <li>✓ Monthly Performance Reports</li>
+                            <li>✓ Dedicated Maintenance &amp; Support</li>
+                        </ul>
+                    </div>
+                    <a class="price-btn" href="#contact">Choose Growth</a>
+                </div>
 
             </div>
-          </div>
         </section>
-        <!-- ================= TORVEX PRICING SECTION END ================= -->
+        <!-- ================= PRICING SECTION END ================= -->
 
         <!-- ABOUT -->
         <section class="section" id="about">
-            <div class="about-wrap">
+            <div class="about-wrap reveal">
                 <div class="section-label">Why TORVEX</div>
                 <h2>Technology should move you forward.</h2>
                 <p>
@@ -1208,7 +1083,7 @@
 
         <!-- PROCESS -->
         <section class="section" id="process">
-            <div class="section-heading">
+            <div class="section-heading reveal">
                 <div class="section-label">Our Process</div>
                 <h2>From idea to launch.</h2>
                 <p>
@@ -1218,43 +1093,35 @@
             </div>
 
             <div class="process-grid">
-                <article class="process-step">
+                <article class="process-step reveal">
                     <div class="step-number">01 / DISCOVER</div>
                     <h3>Understand</h3>
-                    <p>
-                        We learn about your business, audience and goals.
-                    </p>
+                    <p>We learn about your business, audience and goals.</p>
                 </article>
 
-                <article class="process-step">
+                <article class="process-step reveal" style="--d: .1s">
                     <div class="step-number">02 / PLAN</div>
                     <h3>Define</h3>
-                    <p>
-                        We agree on scope, priorities and the project direction.
-                    </p>
+                    <p>We agree on scope, priorities and the project direction.</p>
                 </article>
 
-                <article class="process-step">
+                <article class="process-step reveal" style="--d: .2s">
                     <div class="step-number">03 / BUILD</div>
                     <h3>Create</h3>
-                    <p>
-                        We develop and review the website with care.
-                    </p>
+                    <p>We develop and review the website with care.</p>
                 </article>
 
-                <article class="process-step">
+                <article class="process-step reveal" style="--d: .3s">
                     <div class="step-number">04 / DELIVER</div>
                     <h3>Launch</h3>
-                    <p>
-                        We prepare the final website for launch and handover.
-                    </p>
+                    <p>We prepare the final website for launch and handover.</p>
                 </article>
             </div>
         </section>
 
         <!-- REVIEWS -->
         <section class="section" id="reviews">
-            <div class="section-heading">
+            <div class="section-heading reveal">
                 <div class="section-label">Reviews &amp; Reputation</div>
                 <h2>Trust starts with a great experience.</h2>
                 <p>
@@ -1263,14 +1130,12 @@
                 </p>
             </div>
 
-            <div class="reviews-card">
+            <div class="reviews-card reveal">
                 <div class="reviews-rating">
                     <div class="reviews-number">4.8<span>/5</span></div>
 
                     <div class="reviews-info">
-                        <div class="reviews-stars" aria-label="Illustrative rating">
-                            ★★★★★
-                        </div>
+                        <div class="reviews-stars" aria-label="Illustrative rating">★★★★★</div>
                         <p>Illustrative rating · 57</p>
                     </div>
                 </div>
@@ -1283,7 +1148,7 @@
 
         <!-- CONTACT -->
         <section class="section" id="contact">
-            <div class="section-heading">
+            <div class="section-heading reveal">
                 <div class="section-label">Get In Touch</div>
                 <h2>Let's build something useful.</h2>
                 <p>
@@ -1292,37 +1157,23 @@
                 </p>
             </div>
 
-            <div class="contact-wrap">
+            <div class="contact-wrap reveal">
                 <form class="contact-form" id="contact-form">
                     <input type="hidden" name="access_key" value="2469edaf-86c3-4324-9b75-436c5a5d16ac">
 
                     <div class="field">
                         <label for="name">Your name *</label>
-                        <input
-                            id="name"
-                            name="name"
-                            required
-                            autocomplete="name"
-                            placeholder="Full name">
+                        <input id="name" name="name" required autocomplete="name" placeholder="Full name">
                     </div>
 
                     <div class="field">
                         <label for="email">Email address *</label>
-                        <input
-                            id="email"
-                            name="email"
-                            type="email"
-                            required
-                            autocomplete="email"
-                            placeholder="you@example.com">
+                        <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
                     </div>
 
                     <div class="field">
                         <label for="business">Business name</label>
-                        <input
-                            id="business"
-                            name="business"
-                            placeholder="Your business">
+                        <input id="business" name="business" placeholder="Your business">
                     </div>
 
                     <div class="field">
@@ -1338,11 +1189,7 @@
 
                     <div class="field full">
                         <label for="message">Project details *</label>
-                        <textarea
-                            id="message"
-                            name="message"
-                            required
-                            placeholder="Tell us what you're looking to build..."></textarea>
+                        <textarea id="message" name="message" required placeholder="Tell us what you're looking to build..."></textarea>
                     </div>
 
                     <div class="field full">
@@ -1364,6 +1211,7 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="logo">TORVEX<span>.</span></div>
+        <p class="footer-wish">🎄 Merry Christmas &amp; Happy New Year! 🎁</p>
         <p>Powering What's Next.</p>
         <p class="footer-note">
             © <span id="year"></span> TORVEX. All rights reserved.
@@ -1372,8 +1220,77 @@
 
     <script>
         /* Update copyright year */
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        /* Scroll reveal animation */
+        (() => {
+            const items = document.querySelectorAll(".reveal");
+
+            if (!("IntersectionObserver" in window)) {
+                items.forEach((el) => el.classList.add("in"));
+                return;
+            }
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            items.forEach((el) => io.observe(el));
+        })();
+
+        /* Christmas offer countdown (ends 25 Dec 2026, 11:59 PM IST) */
+        (() => {
+            const END = new Date("2026-12-25T23:59:59+05:30").getTime();
+            const pad = (n) => String(n).padStart(2, "0");
+            const parts = ["d", "h", "m", "s"];
+            const nodes = {};
+
+            parts.forEach((p) => {
+                nodes[p] = document.querySelectorAll('[data-cd="' + p + '"]');
+            });
+
+            let timer = 0;
+
+            function tick() {
+                const diff = END - Date.now();
+
+                if (diff <= 0) {
+                    document.querySelectorAll(".cd-wrap").forEach((el) => {
+                        el.style.display = "none";
+                    });
+
+                    const banner = document.getElementById("offer-text");
+                    if (banner) {
+                        banner.textContent =
+                            "🎄 The Christmas offer has ended. Contact us for current prices.";
+                    }
+
+                    clearInterval(timer);
+                    return;
+                }
+
+                const values = {
+                    d: Math.floor(diff / 86400000),
+                    h: Math.floor((diff % 86400000) / 3600000),
+                    m: Math.floor((diff % 3600000) / 60000),
+                    s: Math.floor((diff % 60000) / 1000)
+                };
+
+                parts.forEach((p) => {
+                    nodes[p].forEach((el) => {
+                        el.textContent = pad(values[p]);
+                    });
+                });
+            }
+
+            tick();
+            timer = setInterval(tick, 1000);
+        })();
 
         /* Contact form - Web3Forms */
         const contactForm = document.getElementById("contact-form");
@@ -1418,7 +1335,7 @@
             }
         });
 
-        /* Animated blue starfield background */
+        /* Falling snow background */
         (() => {
             const canvas = document.getElementById("c");
             const ctx = canvas.getContext("2d");
@@ -1434,14 +1351,12 @@
 
             let width = 0;
             let height = 0;
-            let stars = [];
+            let flakes = [];
             let animationId = 0;
+            let time = 0;
 
             function resizeCanvas() {
-                const ratio = Math.min(
-                    window.devicePixelRatio || 1,
-                    1.5
-                );
+                const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
 
                 width = window.innerWidth;
                 height = window.innerHeight;
@@ -1451,90 +1366,79 @@
 
                 ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-                const count = Math.min(
-                    Math.floor((width * height) / 6500),
-                    180
-                );
+                const count = Math.min(Math.floor((width * height) / 6500), 230);
 
-                stars = Array.from({ length: count }, () => ({
+                flakes = Array.from({ length: count }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    radius: Math.random() * 1.5 + 0.3,
-                    alpha: Math.random() * 0.65 + 0.2,
-                    speed: Math.random() * 0.18 + 0.025
+                    r: Math.random() * 2.8 + 0.7,
+                    speed: Math.random() * 0.9 + 0.35,
+                    drift: Math.random() * Math.PI * 2,
+                    alpha: Math.random() * 0.5 + 0.4
                 }));
 
-                drawBackground();
+                draw();
             }
 
-            function drawBackground() {
-                ctx.clearRect(0, 0, width, height);
-
+            function drawScenery() {
                 const sky = ctx.createLinearGradient(0, 0, 0, height);
-
-                sky.addColorStop(0, "#050817");
-                sky.addColorStop(0.55, "#07132b");
-                sky.addColorStop(1, "#0a1b3b");
+                sky.addColorStop(0, "#040b14");
+                sky.addColorStop(0.55, "#0a2030");
+                sky.addColorStop(1, "#0f3a2e");
 
                 ctx.fillStyle = sky;
                 ctx.fillRect(0, 0, width, height);
 
                 const glow = ctx.createRadialGradient(
-                    width * 0.5,
-                    height * 0.43,
-                    0,
-                    width * 0.5,
-                    height * 0.43,
-                    Math.max(width, height) * 0.7
+                    width * 0.5, height * 0.4, 0,
+                    width * 0.5, height * 0.4, Math.max(width, height) * 0.7
                 );
-
-                glow.addColorStop(0, "rgba(30, 95, 210, 0.18)");
-                glow.addColorStop(1, "rgba(5, 8, 16, 0)");
+                glow.addColorStop(0, "rgba(229, 56, 74, 0.13)");
+                glow.addColorStop(1, "rgba(5, 14, 12, 0)");
 
                 ctx.fillStyle = glow;
                 ctx.fillRect(0, 0, width, height);
 
-                /* Stars */
-                for (const star of stars) {
-                    ctx.beginPath();
-                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(190, 215, 255, ${star.alpha})`;
-                    ctx.fill();
-                }
-
-                /* Distant mountain silhouettes */
+                /* Snowy hills */
                 for (let layer = 0; layer < 3; layer++) {
-                    const baseY = height * (0.68 + layer * 0.09);
+                    const baseY = height * (0.74 + layer * 0.08);
 
                     ctx.beginPath();
                     ctx.moveTo(0, height);
                     ctx.lineTo(0, baseY);
 
-                    const segments = 12;
+                    const segments = 14;
 
                     for (let i = 0; i <= segments; i++) {
                         const x = (width / segments) * i;
+                        const wave =
+                            Math.sin(i * 1.3 + layer * 2.4) * height * 0.03 +
+                            Math.sin(i * 0.6 + layer) * height * 0.025;
 
-                        const peak =
-                            Math.sin(i * 2.1 + layer * 3) *
-                            height * 0.045;
-
-                        const peak2 =
-                            Math.sin(i * 4.4 + layer) *
-                            height * 0.022;
-
-                        ctx.lineTo(x, baseY - peak - peak2);
+                        ctx.lineTo(x, baseY - wave);
                     }
 
                     ctx.lineTo(width, height);
                     ctx.closePath();
 
                     ctx.fillStyle = [
-                        "rgba(8, 24, 54, 0.42)",
-                        "rgba(7, 18, 41, 0.64)",
-                        "rgba(5, 10, 24, 0.82)"
+                        "rgba(200, 225, 240, 0.07)",
+                        "rgba(210, 232, 245, 0.11)",
+                        "rgba(225, 240, 250, 0.16)"
                     ][layer];
 
+                    ctx.fill();
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                drawScenery();
+
+                for (const f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(255, 255, 255, " + f.alpha + ")";
                     ctx.fill();
                 }
             }
@@ -1545,18 +1449,24 @@
                     return;
                 }
 
-                drawBackground();
+                time += 1;
 
-                if (!reducedMotion) {
-                    for (const star of stars) {
-                        star.y -= star.speed;
+                for (const f of flakes) {
+                    f.y += f.speed * (0.7 + f.r * 0.25);
+                    f.x += Math.sin(time * 0.012 + f.drift) * 0.55 + 0.12;
 
-                        if (star.y < 0) {
-                            star.y = height;
-                            star.x = Math.random() * width;
-                        }
+                    if (f.y > height + 5) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
                     }
 
+                    if (f.x > width + 5) f.x = -5;
+                    if (f.x < -5) f.x = width + 5;
+                }
+
+                draw();
+
+                if (!reducedMotion) {
                     animationId = requestAnimationFrame(animate);
                 }
             }
@@ -1565,7 +1475,7 @@
                 if (animationId) return;
 
                 if (reducedMotion) {
-                    drawBackground();
+                    draw();
                     return;
                 }
 
@@ -1576,10 +1486,7 @@
 
             document.addEventListener("visibilitychange", () => {
                 if (document.hidden) {
-                    if (animationId) {
-                        cancelAnimationFrame(animationId);
-                    }
-
+                    if (animationId) cancelAnimationFrame(animationId);
                     animationId = 0;
                 } else {
                     startAnimation();
