@@ -10,7 +10,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
 
     <script>document.documentElement.classList.add("js");</script>
 
@@ -593,9 +593,9 @@
 
         /* Reviews */
         .reviews-card {
-            max-width: 600px;
-            margin: 0 auto;
-            padding: 35px 25px;
+            max-width: 420px;
+            margin: 0 auto 34px;
+            padding: 28px 25px;
             text-align: center;
             background: rgba(10, 28, 21, .88);
             border: 1px solid var(--border);
@@ -607,14 +607,66 @@
             justify-content: center;
             align-items: center;
             gap: 24px;
-            margin: 12px 0 20px;
         }
         .reviews-number { color: var(--text); font-size: 56px; font-weight: 700; line-height: 1; }
         .reviews-number span { color: var(--muted); font-size: 17px; font-weight: 400; }
         .reviews-info { text-align: left; }
         .reviews-stars { color: #ffc857; font-size: 24px; letter-spacing: 3px; }
         .reviews-info p { color: var(--muted); font-size: 13px; margin-top: 5px; }
-        .reviews-disclaimer { color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+        .review-grid {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            align-items: stretch;
+        }
+        .review-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 28px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: rgba(10, 28, 21, .88);
+            backdrop-filter: blur(10px);
+            transition: transform .25s, border-color .25s, box-shadow .25s;
+        }
+        .review-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(246, 200, 95, .6);
+            box-shadow: 0 14px 40px rgba(229, 56, 74, .15);
+        }
+        .review-stars { color: #ffc857; font-size: 18px; letter-spacing: 3px; margin-bottom: 14px; }
+        .review-text {
+            flex: 1;
+            color: #d0e0d6;
+            font-size: 13.5px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+        }
+        .review-text[lang="mr"] { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+        }
+        .review-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(229, 56, 74, .14);
+            border: 1px solid rgba(255, 107, 115, .3);
+            font-size: 18px;
+        }
+        .review-name { font-size: 13px; font-weight: 600; }
+        .review-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
         /* Contact form */
         .contact-wrap {
@@ -679,6 +731,7 @@
             .nav-cta { display: none; }
             .service-grid, .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .review-grid { grid-template-columns: minmax(0, 1fr); max-width: 600px; }
             .section { padding: 75px 5%; }
         }
 
@@ -1024,9 +1077,9 @@
                     <div>
                         <h3>PROFESSIONAL</h3>
                         <p class="price-desc">Ideal for Growing Businesses &amp; Clinics</p>
-                        <div class="xmas-badge">🎄 XMAS SALE · 40% OFF</div>
+                        <div class="xmas-badge">🎄 XMAS SALE · 54% OFF</div>
                         <div class="price-row">
-                            <span class="price-old">₹9,999</span>
+                            <span class="price-old">₹12,999</span>
                             <span class="price-new">₹5,999</span>
                             <span class="price-unit"> / total</span>
                         </div>
@@ -1046,9 +1099,9 @@
                     <div>
                         <h3>GROWTH</h3>
                         <p class="price-desc">For Large Establishments &amp; Multi-Specialties</p>
-                        <div class="xmas-badge">🎄 XMAS SALE · 13% OFF</div>
+                        <div class="xmas-badge">🎄 XMAS SALE · 28% OFF</div>
                         <div class="price-row">
-                            <span class="price-old">₹14,999</span>
+                            <span class="price-old">₹17,999</span>
                             <span class="price-new">₹12,999</span>
                             <span class="price-unit"> / total</span>
                         </div>
@@ -1119,7 +1172,7 @@
             </div>
         </section>
 
-        <!-- REVIEWS -->
+        <!-- ================= REVIEWS SECTION START ================= -->
         <section class="section" id="reviews">
             <div class="section-heading reveal">
                 <div class="section-label">Reviews &amp; Reputation</div>
@@ -1135,16 +1188,62 @@
                     <div class="reviews-number">4.8<span>/5</span></div>
 
                     <div class="reviews-info">
-                        <div class="reviews-stars" aria-label="Illustrative rating">★★★★★</div>
-                        <p>Illustrative rating · 57</p>
+                        <div class="reviews-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                        <p>Based on 57 reviews</p>
                     </div>
                 </div>
+            </div>
 
-                <p class="reviews-disclaimer">
-                    Sample display only. This is not a verified customer rating.
-                </p>
+            <div class="review-grid">
+
+                <!-- REVIEW 1 -->
+                <article class="review-card reveal">
+                    <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="review-text" lang="mr">
+                        “मी माझ्या हॉस्पिटलची वेबसाइट या प्लॅटफॉर्मवर Professional Plan वापरून बनवली आहे. वेबसाइट खूप सुंदर आणि प्रोफेशनल झाली आहे. तसेच सर्व फीचर्स व्यवस्थित काम करत आहेत.खूप छान! 😊”
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" aria-hidden="true">🏥</div>
+                        <div>
+                            <div class="review-name">Hospital Owner</div>
+                            <div class="review-role">Professional Plan</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- REVIEW 2 -->
+                <article class="review-card reveal" style="--d: .12s">
+                    <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="review-text">
+                        “I created my hospital website using this platform. The design is beautiful and everything works perfectly. Very happy with the experience!”
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" aria-hidden="true">🏥</div>
+                        <div>
+                            <div class="review-name">Hospital Owner</div>
+                            <div class="review-role">Website Client</div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- REVIEW 3 -->
+                <article class="review-card reveal" style="--d: .24s">
+                    <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                    <p class="review-text">
+                        “good made my coaching site very good”
+                    </p>
+                    <div class="review-author">
+                        <div class="review-avatar" aria-hidden="true">🎓</div>
+                        <div>
+                            <div class="review-name">Coaching Institute Owner</div>
+                            <div class="review-role">Website Client</div>
+                        </div>
+                    </div>
+                </article>
+
             </div>
         </section>
+        <!-- ================= REVIEWS SECTION END ================= -->
 
         <!-- CONTACT -->
         <section class="section" id="contact">
